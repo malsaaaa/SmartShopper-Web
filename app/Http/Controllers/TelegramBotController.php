@@ -23,6 +23,12 @@ class TelegramBotController extends Controller
      */
     public function handleWebhook(Request $request)
     {
+        // When TELEGRAM_WEBHOOK_SECRET is set, only accept requests that Telegram signed with it
+        $secret = env('TELEGRAM_WEBHOOK_SECRET');
+        if ($secret && !hash_equals($secret, (string) $request->header('X-Telegram-Bot-Api-Secret-Token'))) {
+            abort(403);
+        }
+
         $update = $request->all();
         
         \Log::info('Telegram webhook received', $update);
@@ -505,7 +511,7 @@ class TelegramBotController extends Controller
         }
 
         try {
-            Http::withoutVerifying()->post($url, $payload);
+            Http::withOptions(['verify' => !app()->isLocal()])->post($url, $payload);
         } catch (\Exception $e) {
             \Log::error('Telegram Bot Error: ' . $e->getMessage());
         }
@@ -531,7 +537,7 @@ class TelegramBotController extends Controller
         }
 
         try {
-            Http::withoutVerifying()->post($url, $payload);
+            Http::withOptions(['verify' => !app()->isLocal()])->post($url, $payload);
         } catch (\Exception $e) {
             \Log::error('Telegram Bot Error: ' . $e->getMessage());
         }
@@ -540,7 +546,7 @@ class TelegramBotController extends Controller
     /**
      * Send message via Telegram API
      */
-    private function sendMessage($chatId, $text, $parseMode = null)
+    public function sendMessage($chatId, $text, $parseMode = null)
     {
         $url = $this->apiUrl . $this->botToken . '/sendMessage';
 
@@ -554,7 +560,7 @@ class TelegramBotController extends Controller
         }
 
         try {
-            Http::withoutVerifying()->post($url, $payload);
+            Http::withOptions(['verify' => !app()->isLocal()])->post($url, $payload);
         } catch (\Exception $e) {
             \Log::error('Telegram Bot Error: ' . $e->getMessage());
         }
@@ -574,7 +580,7 @@ class TelegramBotController extends Controller
         ];
 
         try {
-            Http::withoutVerifying()->post($url, $payload);
+            Http::withOptions(['verify' => !app()->isLocal()])->post($url, $payload);
         } catch (\Exception $e) {
             \Log::error('Telegram Bot Error: ' . $e->getMessage());
         }
@@ -651,9 +657,11 @@ class TelegramBotController extends Controller
         $webhookUrl = env('TELEGRAM_WEBHOOK_URL') ?? route('telegram.webhook');
 
         try {
-            $response = Http::withoutVerifying()->post($url, [
-                'url' => $webhookUrl,
-            ]);
+            $payload = ['url' => $webhookUrl];
+            if (env('TELEGRAM_WEBHOOK_SECRET')) {
+                $payload['secret_token'] = env('TELEGRAM_WEBHOOK_SECRET');
+            }
+            $response = Http::withOptions(['verify' => !app()->isLocal()])->post($url, $payload);
 
             $responseData = $response->json();
             
@@ -684,7 +692,7 @@ class TelegramBotController extends Controller
         $url = $this->apiUrl . $this->botToken . '/getMe';
 
         try {
-            $response = Http::withoutVerifying()->get($url);
+            $response = Http::withOptions(['verify' => !app()->isLocal()])->get($url);
             return response()->json($response->json());
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);

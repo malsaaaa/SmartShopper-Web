@@ -29,7 +29,8 @@ Route::get('/about', function () {
 Route::get('/product/{id}', [BudgetController::class, 'show'])->name('product.show');
 
 // Route to handle price alert subscriptions
-Route::post('/product/{id}/alert', [BudgetController::class, 'toggleAlert'])->name('product.alert');
+Route::post('/product/{id}/alert', [BudgetController::class, 'toggleAlert'])->middleware('auth')->name('product.alert');
+Route::delete('/product/{id}/alert', [BudgetController::class, 'removeAlert'])->middleware('auth')->name('product.alert.remove');
 
 // Route to report incorrect price (any user can report)
 Route::post('/product/{id}/report-price', [PriceReportController::class, 'store'])->name('product.report');
@@ -41,11 +42,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // --- Navigation & View Routes ---
     // Displays the main Budget Planning and Active Shopping List page
     Route::get('/budget-plan', [BudgetController::class, 'showBudget'])->name('budget.index');
-
-    // Chat with AI assistant
-    Route::get('/chat', function () {
-        return view('chat');
-    })->name('chat');
 
     // --- Shopping List Actions (Must use POST) ---
     
@@ -141,8 +137,11 @@ Route::middleware(['auth', 'verified', 'is_admin'])->prefix('admin')->name('admi
 
 // 6. Telegram Bot Routes (Public - No authentication required)
 Route::post('/telegram/webhook', [TelegramBotController::class, 'handleWebhook'])->name('telegram.webhook');
-Route::get('/telegram/set-webhook', [TelegramBotController::class, 'setWebhook'])->name('telegram.set-webhook');
-Route::get('/telegram/bot-info', [TelegramBotController::class, 'getBotInfo'])->name('telegram.bot-info');
+// Setup helpers: admin only (they change or reveal bot configuration)
+Route::middleware(['auth', 'verified', 'is_admin'])->group(function () {
+    Route::get('/telegram/set-webhook', [TelegramBotController::class, 'setWebhook'])->name('telegram.set-webhook');
+    Route::get('/telegram/bot-info', [TelegramBotController::class, 'getBotInfo'])->name('telegram.bot-info');
+});
 
 // 7. Telegram Authentication Route
 Route::get('/auth/telegram', [AuthController::class, 'telegramLogin'])->name('auth.telegram');

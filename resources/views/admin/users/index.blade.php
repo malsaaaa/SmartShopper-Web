@@ -62,9 +62,9 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $user->email }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm">
                                 @if($user->is_admin)
-                                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">👨‍💼 Admin</span>
+                                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">Admin</span>
                                 @else
-                                    <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium">👤 User</span>
+                                    <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium">User</span>
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $user->created_at->format('M d, Y') }}</td>

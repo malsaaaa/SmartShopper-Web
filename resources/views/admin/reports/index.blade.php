@@ -90,13 +90,13 @@
                                             @csrf
                                             @method('PATCH')
                                             <input type="hidden" name="status" value="resolved">
-                                            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium text-sm">✓ Resolve</button>
+                                            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium text-sm">Resolve</button>
                                         </form>
                                         <form method="POST" action="{{ route('admin.reports.update', $report) }}" style="display: inline-block;">
                                             @csrf
                                             @method('PATCH')
                                             <input type="hidden" name="status" value="rejected">
-                                            <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-sm">✗ Reject</button>
+                                            <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-sm">Reject</button>
                                         </form>
                                     </div>
                                     @else

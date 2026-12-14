@@ -29,7 +29,7 @@ class MiloProductSeeder extends Seeder
             [
                 'name' => 'Milo Activ-Go Chocolate Malt Beverage 400g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/milo-activ-go-400g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 12.50,
@@ -44,7 +44,7 @@ class MiloProductSeeder extends Seeder
             [
                 'name' => 'Milo Regular Powdered Drink 1kg',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/milo-regular-1kg.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 18.90,
@@ -59,7 +59,7 @@ class MiloProductSeeder extends Seeder
             [
                 'name' => 'Milo 3in1 Less Sugar 20 Sticks',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/milo-3in1-20sticks.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 8.50,
@@ -74,7 +74,7 @@ class MiloProductSeeder extends Seeder
             [
                 'name' => 'Milo Chocolate Powder 400g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/milo-powder-400g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 11.99,
@@ -89,7 +89,7 @@ class MiloProductSeeder extends Seeder
             [
                 'name' => 'Milo Activ-Go 600g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/milo-activ-go-600g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 14.50,

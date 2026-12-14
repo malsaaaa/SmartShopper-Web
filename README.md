@@ -39,8 +39,9 @@ SmartShopper collects prices from retailer websites with Python scrapers, stores
 ### For shoppers
 - **Price comparison.** Search a product and see its price at each retailer, with links to the retailer's page.
 - **Shopping and budget lists.** Add items with quantities, notes, wishlist marks and photos, set a spending limit, and watch the running total. Lists can be shared with other users.
+- **Price alerts.** Set a target price on a product page. When the lowest price reaches it, you get a Telegram message (if your account is linked) or an email. Alerts are checked hourly by `php artisan alerts:check` and re-arm if the price rises again.
 - **Price reports.** Report a wrong or outdated price. Admins review the reports.
-- **AI shopping assistant.** A chat page powered by Google Gemini (`gemini-2.0-flash`) with saved conversations.
+- **AI shopping assistant.** A chat widget powered by Google Gemini (`gemini-2.0-flash`) with saved conversations.
 - **Telegram bot.** Log in with a Telegram link, check your list and prices, see trending products and deals, and receive a warning when your spending goes over your budget limit.
 - **Accounts.** Registration, email verification, password reset, profile page and profile picture (Laravel Breeze).
 
@@ -133,7 +134,8 @@ Edit `.env`: set the `DB_*` values for your MySQL database and `APP_NAME`. Optio
 GEMINI_API_KEY=            # AI chat
 TELEGRAM_BOT_TOKEN=        # Telegram bot
 TELEGRAM_WEBHOOK_URL=
-TELEGRAM_WEBHOOK_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=     # optional: Telegram sends it with each webhook call and the app rejects calls without it
+MAIL_MAILER=               # price alert emails (set MAIL_* for your SMTP server)
 APIFY_API_TOKEN=           # Apify scraping (optional)
 FIRECRAWL_API_KEY=         # Firecrawl scraping (optional)
 ```
@@ -148,7 +150,18 @@ php artisan serve
 
 Open http://localhost:8000. For front-end development, run `npm run dev` in a second terminal.
 
-> **The seeders create two demo accounts** (an admin and a student) with simple passwords that appear in `database/seeders/UserSeeder.php`. Change those passwords, or remove the accounts, before putting the app on a public server.
+#### Windows with Laragon
+
+1. Install [Laragon](https://laragon.org/) (Full), start **Apache/Nginx and MySQL**, and use its terminal so `php`, `composer` and `node` are on the path.
+2. Clone the repo into `C:\laragon\www` (or anywhere) and run the install steps above.
+3. Create a database named `smartshopper` (HeidiSQL or `mysql -u root -e "CREATE DATABASE smartshopper"`), then set `DB_DATABASE=smartshopper`, `DB_USERNAME=root` and an empty `DB_PASSWORD` in `.env`.
+4. Run `php artisan migrate --seed`, `npm run build` and `php artisan serve`.
+5. If you run PHP 8.5 you will see `PDO::MYSQL_ATTR_SSL_CA` deprecation notices. They are harmless. PHP 8.1 to 8.3 (the Laragon default) avoids them.
+6. Calls to Telegram and Gemini skip TLS verification only when `APP_ENV=local`, because Windows PHP often has no CA bundle. Set `curl.cainfo` in `php.ini` if you want verification locally too.
+
+To use the Telegram bot behind a tunnel such as ngrok, set `TELEGRAM_WEBHOOK_URL`, then open `/telegram/set-webhook` while logged in as an admin.
+
+> **The seeders create two demo accounts** (an admin and a student) with simple passwords that appear in `database/seeders/UserSeeder.php`. They are skipped when `APP_ENV=production`. Never keep them on a public server.
 
 ### Run the scraper
 
@@ -183,12 +196,13 @@ For automatic scraping, run the Laravel scheduler (`php artisan schedule:work` i
 php artisan test
 ```
 
-The suite covers the budget list, price reports and profile pages, plus a product unit test.
+The suite covers the budget list, price reports, price alerts, profile pages, the main public pages, login and register form behaviour, and the Telegram security checks. Tests run on an in-memory SQLite database (enable the `pdo_sqlite` PHP extension), so they never touch your MySQL data.
 
 ## Limitations
 
 - **Scraping is fragile.** Retailer sites change their layout and use bot detection, so scrapers need maintenance. Shopee in particular is difficult to scrape reliably.
-- **The "price alert" button is a placeholder** and does not yet send notifications. Telegram budget warnings do work.
+- **Price alerts need the scheduler.** Run `php artisan schedule:work` (or a cron entry) so `alerts:check` runs. Email alerts also need working `MAIL_*` settings.
+- **The demo seed has no product photos.** Pages show a placeholder icon until an `image_url` is set for a product.
 - The sample JSON files are old snapshots, so their prices are not current.
 - Built for Malaysian retailers and Malaysian ringgit.
 

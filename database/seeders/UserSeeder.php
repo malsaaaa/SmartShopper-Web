@@ -9,6 +9,12 @@ class UserSeeder extends Seeder
 {
 public function run()
 {
+    // Demo accounts have well-known passwords, so never create them in production
+    if (app()->environment('production')) {
+        $this->command?->warn('Skipping demo users in production.');
+        return;
+    }
+
     // 1. Create Admin User
     $admin = \App\Models\User::create([
         'name' => 'Admin',

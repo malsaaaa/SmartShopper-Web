@@ -29,7 +29,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Nescafé Classic Instant Coffee 100g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/nescafe-classic-100g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 8.90,
@@ -44,7 +44,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Nescafé Gold Instant Coffee 200g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/nescafe-gold-200g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 15.50,
@@ -59,7 +59,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Kopiko Black Coffee Bag 30 Sachets',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/kopiko-black-30s.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 12.00,
@@ -74,7 +74,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Nescafé 3-in-1 Original Mix 10 Sachets',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/nescafe-3in1-10s.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 4.20,
@@ -89,7 +89,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Nescafé Dolce Gusto Espresso Capsule 16 Pack',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/nescafe-dolce-16.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 18.99,
@@ -104,7 +104,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Illy Ground Coffee 250g Medium Roast',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/illy-ground-250g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 22.50,
@@ -119,7 +119,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Lavazza Espresso Coffee Beans 250g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/lavazza-espresso-250g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 19.90,
@@ -134,7 +134,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Jacobs Kronung Instant Coffee 200g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/jacobs-kronung-200g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 16.80,
@@ -149,7 +149,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Highlands Coffee 200g Vietnam Original',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/highlands-coffee-200g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 14.50,
@@ -164,7 +164,7 @@ class CoffeeProductSeeder extends Seeder
             [
                 'name' => 'Kopi Rajahhh 3-in-1 25 Sachets',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/kopi-rajahhh-25s.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 11.20,

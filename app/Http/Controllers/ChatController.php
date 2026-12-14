@@ -95,10 +95,12 @@ class ChatController extends Controller
             $systemPrompt = $this->buildSystemPrompt($chat);
             $messages = $this->buildMessagesForGemini($conversationHistory, $systemPrompt);
 
-            // Call Gemini API with SSL verification disabled for Laragon
+            // Call Gemini API. TLS verification is only skipped locally (Windows often has no CA bundle).
+            // The key goes in a header so it does not end up in URLs and logs.
             $response = Http::timeout(30)
-                ->withoutVerifying()
-                ->post($this->geminiApiUrl . '?key=' . $this->geminiApiKey, [
+                ->withOptions(['verify' => !app()->isLocal()])
+                ->withHeaders(['x-goog-api-key' => $this->geminiApiKey])
+                ->post($this->geminiApiUrl, [
                     'contents' => $messages,
                     'generationConfig' => [
                         'temperature' => 0.7,

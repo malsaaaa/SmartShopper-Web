@@ -29,7 +29,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi 2-Minute Noodles Curry Flavour 5 Pack',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-curry-5pack.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 2.50,
@@ -44,7 +44,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi 2-Minute Noodles Chicken Flavour 5 Pack',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-chicken-5pack.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 2.50,
@@ -59,7 +59,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Seasoning 200g Bottle',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-seasoning-200g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 8.50,
@@ -74,7 +74,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Hot & Spicy Noodles 5 Pack',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-hot-spicy-5pack.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 3.20,
@@ -89,7 +89,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Cube Seasoning 18 Cubes',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-cube-seasoning.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 4.50,
@@ -104,7 +104,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Tomato Ketchup 340g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-ketchup-340g.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 5.50,
@@ -119,7 +119,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Oyster Sauce 400g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-oyster-sauce.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 6.20,
@@ -134,7 +134,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Chili Sauce 340g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-chili-sauce.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 5.80,
@@ -149,7 +149,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Soy Sauce 400ml',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-soy-sauce.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 4.80,
@@ -164,7 +164,7 @@ class MaggiProductSeeder extends Seeder
             [
                 'name' => 'Maggi Calamansi Seasoning 150g',
                 'category' => 'Grocery',
-                'image_url' => 'https://down-my.img.susercontent.com/maggi-calamansi.jpg',
+                'image_url' => null,
                 'prices' => [
                     'Shopee' => [
                         'amount' => 7.50,

@@ -311,7 +311,7 @@
                                                 Save RM {{ number_format($savings, 2) }} at {{ $cheapestRetailer }}
                                             </span>
                                         @else
-                                            <span class="text-gray-400 text-xs">Best price ✓</span>
+                                            <span class="text-gray-400 text-xs">Best price</span>
                                         @endif
                                     </td>
                                     @endif

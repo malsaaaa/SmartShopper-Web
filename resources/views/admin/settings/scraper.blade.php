@@ -13,7 +13,7 @@
     <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <!-- Scraper Status Card -->
         <div class="bg-white rounded-lg shadow p-6 mb-6">
-            <h2 class="text-xl font-bold text-gray-900 mb-4">🔄 Scraper Status</h2>
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Scraper status</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- Auto Scraping Status -->
                 <div class="bg-gray-50 rounded-lg p-4">
@@ -53,7 +53,7 @@
 
         <!-- Settings Form -->
         <div class="bg-white rounded-lg shadow p-6 mb-6">
-            <h2 class="text-xl font-bold text-gray-900 mb-4">⚙️ Configuration</h2>
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Configuration</h2>
             <form method="POST" action="{{ route('admin.scraper.settings.update') }}">
                 @csrf
                 @method('PATCH')
@@ -118,10 +118,10 @@
             <h2 class="text-xl font-bold text-gray-900 mb-4">▶️ Manual Control</h2>
             <div class="flex gap-4">
                 <button type="button" onclick="runScraperNow()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-bold transition-all flex items-center gap-2">
-                    🔄 Run Scraper Now
+                    Run scraper now
                 </button>
                 <button type="button" onclick="testScraperNow()" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold transition-all flex items-center gap-2">
-                    🧪 Test Scraper
+                    Test scraper
                 </button>
             </div>
             <p class="text-sm text-gray-600 mt-3">Use <strong>Run Scraper Now</strong> to perform actual scraping, or <strong>Test Scraper</strong> to preview mock scraper logs</p>
@@ -130,7 +130,7 @@
         <!-- Scraper Logs -->
         <div class="bg-white rounded-lg shadow overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-                <h2 class="text-xl font-bold text-gray-900">📋 Scraper Logs</h2>
+                <h2 class="text-xl font-bold text-gray-900">Scraper logs</h2>
                 <form method="POST" action="{{ route('admin.scraper.logs.clear') }}" style="display: inline-block;">
                     @csrf
                     <button type="submit" class="text-red-600 hover:text-red-700 text-sm font-bold underline" 
@@ -168,10 +168,10 @@ function runScraperNow() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            alert('✓ ' + data.message);
+            alert(data.message);
             setTimeout(() => location.reload(), 1000);
         } else {
-            alert('✗ ' + data.message);
+            alert('Failed: ' + data.message);
             btn.disabled = false;
             btn.innerHTML = originalText;
         }
@@ -200,10 +200,10 @@ function testScraperNow() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            alert('✓ ' + data.message);
+            alert(data.message);
             setTimeout(() => location.reload(), 1000);
         } else {
-            alert('✗ ' + data.message);
+            alert('Failed: ' + data.message);
             btn.disabled = false;
             btn.innerHTML = originalHtml;
         }

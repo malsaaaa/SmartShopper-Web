@@ -1,4 +1,4 @@
-<nav class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 sticky top-0 z-40">
+<nav x-data="{ open: false }" @keydown.escape.window="open = false" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-20">
             
@@ -67,6 +67,38 @@
                     </div>
                 @endauth
             </div>
+
+            <!-- Mobile menu button -->
+            <div class="flex items-center md:hidden">
+                <button type="button" @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu" aria-label="Toggle menu"
+                        class="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg x-show="open" style="display:none" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile menu panel -->
+        @php
+            $mobileLink = 'block px-3 py-3 rounded-lg text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700';
+        @endphp
+        <div id="mobile-menu" x-show="open" x-cloak class="md:hidden border-t border-gray-100 dark:border-gray-700 py-3 space-y-1">
+            <a href="{{ route('dashboard') }}" class="{{ $mobileLink }} {{ request()->routeIs('dashboard') ? 'bg-emerald-50 dark:bg-emerald-900 text-emerald-600' : '' }}">Marketplace</a>
+            <a href="{{ route('budget.index') }}" class="{{ $mobileLink }} {{ request()->routeIs('budget.index') ? 'bg-emerald-50 dark:bg-emerald-900 text-emerald-600' : '' }}">Budget plan</a>
+            <a href="{{ route('about') }}" class="{{ $mobileLink }} {{ request()->routeIs('about') ? 'bg-emerald-50 dark:bg-emerald-900 text-emerald-600' : '' }}">About</a>
+            <a href="https://t.me/SmartShopper_MY_Bot" target="_blank" rel="noopener noreferrer" class="{{ $mobileLink }}">Telegram bot</a>
+            @auth
+                <a href="{{ route('profile') }}" class="{{ $mobileLink }}">Profile ({{ Auth::user()->name }})</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="{{ $mobileLink }} w-full text-left text-red-600 dark:text-red-400">Logout</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="{{ $mobileLink }}">Login</a>
+                @if (Route::has('register'))
+                    <a href="{{ route('register') }}" class="{{ $mobileLink }}">Register</a>
+                @endif
+            @endauth
         </div>
     </div>
 </nav>

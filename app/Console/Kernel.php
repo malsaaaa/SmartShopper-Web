@@ -13,6 +13,9 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
+        // Tell users when a product reaches their target price
+        $schedule->command('alerts:check')->hourly()->withoutOverlapping();
+
         // Get scraper settings from database
         try {
             $settings = ScraperSetting::getInstance();
@@ -30,10 +33,10 @@ class Kernel extends ConsoleKernel
                         $command->hourly();
                         break;
                     case 'every_6_hours':
-                        $command->everyThreeHours();
+                        $command->cron('0 */6 * * *');
                         break;
                     case 'every_12_hours':
-                        $command->everySixHours();
+                        $command->cron('0 */12 * * *');
                         break;
                     case 'daily':
                     default:

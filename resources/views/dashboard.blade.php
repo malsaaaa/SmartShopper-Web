@@ -11,6 +11,10 @@
     $categories = $products->pluck('category')->filter()->unique()->values();
     $lastUpdated = $products->flatMap->prices->max('scraped_at');
     $previewCount = 10;
+    // Which stores have at least one price in each category, so empty store columns can be hidden
+    $storesByCategory = $products->groupBy('category')->map(
+        fn($group) => $group->flatMap->prices->where('amount', '>', 0)->pluck('retailer_id')->unique()->values()
+    );
 @endphp
 <div class="bg-gradient-to-br from-gray-50 via-blue-50 to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 min-h-screen pb-12 relative overflow-hidden">
         <!-- Background Overlay Image -->
@@ -48,7 +52,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
-            <div class="space-y-6" x-data="{ cat: 'All', all: false }">
+            <div class="space-y-6" x-data="{ cat: 'All', all: false, stores: @js($storesByCategory), showStore(id) { return this.cat === 'All' || (this.stores[this.cat] || []).includes(id); } }">
                 <!-- Search -->
                 <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-4 border-2 border-emerald-200 dark:border-emerald-700">
                     <form action="{{ route('products.search') }}" method="GET" role="search" class="relative flex items-center group">
@@ -99,7 +103,7 @@
                             <tr>
                                 <th class="px-8 py-3">Product item</th>
                                 @foreach($retailers as $r)
-                                    <th class="px-6 py-3 text-center">
+                                    <th class="px-6 py-3 text-center" x-show="showStore({{ $r->id }})">
                                         <span class="inline-flex items-center gap-2">
                                             <img src="{{ $r->logo_url ?? '/images/retailers/default.svg' }}" class="w-6 h-6 object-contain" alt="">
                                             {{ $r->name }}
@@ -140,7 +144,7 @@
                                         $productUrl = $p?->product_url ?? ($r->base_url ? rtrim($r->base_url, '/') . '/search?q=' . urlencode($product->name) : 'https://www.google.com/search?q=' . urlencode($r->name . ' ' . $product->name));
                                     @endphp
 
-                                    <td class="px-6 py-3">
+                                    <td class="px-6 py-3" x-show="showStore({{ $r->id }})">
                                         @if($amount && (float)$amount > 0)
                                             <div class="flex items-center justify-center gap-3">
                                                 <div class="text-right">

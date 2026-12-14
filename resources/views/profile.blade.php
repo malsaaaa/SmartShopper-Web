@@ -47,6 +47,32 @@
             @endforeach
         </div>
 
+        <!-- Price alerts -->
+        <div class="mb-8">
+            <h2 class="text-xl font-black text-gray-900 dark:text-white mb-4 tracking-tight">Price alerts</h2>
+            @forelse($alerts as $alert)
+                @php $now = $alert->product->bestPriceWithRetailer()['amount']; @endphp
+                <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0">
+                    <div class="min-w-0">
+                        <a href="{{ route('product.show', $alert->product_id) }}" class="font-bold text-gray-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400">{{ $alert->product->name }}</a>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 tabular-nums">
+                            Target RM {{ number_format($alert->target_price, 2) }}
+                            @if($now > 0) &middot; now RM {{ number_format($now, 2) }} @endif
+                            @if($now > 0 && $now <= $alert->target_price)
+                                <span class="ml-1 inline-block bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded text-xs font-bold">Target reached</span>
+                            @endif
+                        </p>
+                    </div>
+                    <form action="{{ route('product.alert.remove', $alert->product_id) }}" method="POST">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 underline underline-offset-2">Remove</button>
+                    </form>
+                </div>
+            @empty
+                <p class="text-sm text-gray-600 dark:text-gray-400">No price alerts yet. Open a product and set a target price to get notified.</p>
+            @endforelse
+        </div>
+
         <!-- Budget summary: details live on the budget page -->
         @if($currentBudget)
         <div class="mb-8 p-5 rounded-xl border border-gray-200 dark:border-gray-700">

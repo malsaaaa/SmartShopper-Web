@@ -181,7 +181,9 @@ class BudgetController extends Controller
             ->map(fn($r) => ['date' => $r->date, 'amount' => (float) $r->amount])
             ->values();
 
-        return view('product-detail', compact('product', 'budget', 'chartUrl', 'history'));
+        $alert = Auth::check() ? \App\Models\PriceAlert::where('user_id', Auth::id())->where('product_id', $product->id)->first() : null;
+
+        return view('product-detail', compact('product', 'budget', 'chartUrl', 'history', 'alert'));
     }
 
     public function search(Request $request) {
@@ -338,7 +340,23 @@ class BudgetController extends Controller
     }
 
     public function toggleAlert(Request $request, $id) {
-        return back()->with('success', "Price alert set!");
+        $product = Product::findOrFail($id);
+        $data = $request->validate([
+            'target_price' => ['required', 'numeric', 'min:0.01', 'max:1000000'],
+        ]);
+
+        // Saving a new target re-arms the alert, so it can notify again
+        \App\Models\PriceAlert::updateOrCreate(
+            ['user_id' => Auth::id(), 'product_id' => $product->id],
+            ['target_price' => round((float) $data['target_price'], 2), 'notified_at' => null]
+        );
+
+        return back()->with('success', 'Price alert saved. We will tell you when it drops to RM ' . number_format((float) $data['target_price'], 2) . ' or less.');
+    }
+
+    public function removeAlert($id) {
+        \App\Models\PriceAlert::where('user_id', Auth::id())->where('product_id', $id)->delete();
+        return back()->with('success', 'Price alert removed.');
     }
 
     public function updateQuantity($id, $action) {
@@ -499,6 +517,8 @@ class BudgetController extends Controller
         $reportCount = \App\Models\PriceReport::where('user_id', $user->id)->count();
         $currentBudget = Budget::where('user_id', $user->id)->first();
 
-        return view('profile', compact('user', 'shoppingListCount', 'budgetHistoryCount', 'reportCount', 'currentBudget'));
+        $alerts = \App\Models\PriceAlert::with('product.prices')->where('user_id', $user->id)->latest()->get();
+
+        return view('profile', compact('user', 'shoppingListCount', 'budgetHistoryCount', 'reportCount', 'currentBudget', 'alerts'));
     }
 }

@@ -11,11 +11,9 @@
             </div>
             <div class="flex gap-2">
                 <a href="{{ route('admin.scraper.settings') }}" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg transition-all flex items-center gap-2 shadow-lg hover:shadow-xl">
-                    <span>⚙️</span>
                     <span>Scraper Settings</span>
                 </a>
                 <button id="runScraperBtn" type="button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-all flex items-center gap-2 shadow-lg hover:shadow-xl">
-                    <span>🔄</span>
                     <span>Run Scraper</span>
                 </button>
             </div>
@@ -32,7 +30,7 @@
                         <p class="text-gray-600 text-sm font-medium">Total Products</p>
                         <p class="text-3xl font-bold text-gray-900 mt-1">{{ $stats['total_products'] }}</p>
                     </div>
-                    <div class="text-blue-500 text-3xl">📦</div>
+                    <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                 </div>
                 <a href="{{ route('admin.products') }}" class="text-blue-600 text-sm font-medium mt-4 block hover:text-blue-700">
                     View all →
@@ -46,7 +44,7 @@
                         <p class="text-gray-600 text-sm font-medium">Total Retailers</p>
                         <p class="text-3xl font-bold text-gray-900 mt-1">{{ $stats['total_retailers'] }}</p>
                     </div>
-                    <div class="text-green-500 text-3xl">🏪</div>
+                    <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1-5h16l1 5M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>
                 </div>
                 <a href="{{ route('admin.retailers') }}" class="text-blue-600 text-sm font-medium mt-4 block hover:text-blue-700">
                     View all →
@@ -60,7 +58,7 @@
                         <p class="text-gray-600 text-sm font-medium">Total Price Records</p>
                         <p class="text-3xl font-bold text-gray-900 mt-1">{{ $stats['total_prices'] }}</p>
                     </div>
-                    <div class="text-purple-500 text-3xl">💰</div>
+                    <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
                 <a href="{{ route('admin.prices') }}" class="text-blue-600 text-sm font-medium mt-4 block hover:text-blue-700">
                     View all →
@@ -74,7 +72,7 @@
                         <p class="text-gray-600 text-sm font-medium">Total Users</p>
                         <p class="text-3xl font-bold text-gray-900 mt-1">{{ $stats['total_users'] }}</p>
                     </div>
-                    <div class="text-orange-500 text-3xl">👥</div>
+                    <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </div>
                 <a href="{{ route('admin.users') }}" class="text-blue-600 text-sm font-medium mt-4 block hover:text-blue-700">
                     View all →
@@ -88,7 +86,7 @@
                         <p class="text-gray-600 text-sm font-medium">Total Admins</p>
                         <p class="text-3xl font-bold text-gray-900 mt-1">{{ $stats['total_admins'] }}</p>
                     </div>
-                    <div class="text-red-500 text-3xl">👨‍💼</div>
+                    <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </div>
                 <a href="{{ route('admin.users') }}" class="text-blue-600 text-sm font-medium mt-4 block hover:text-blue-700">
                     View all →
@@ -102,7 +100,7 @@
                         <p class="text-gray-600 text-sm font-medium">Pending Price Reports</p>
                         <p class="text-3xl font-bold text-gray-900 mt-1">{{ $stats['price_reports'] }}</p>
                     </div>
-                    <div class="text-yellow-500 text-3xl">⚠️</div>
+                    <svg class="w-8 h-8 text-yellow-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                 </div>
                 <a href="{{ route('admin.reports') }}" class="text-blue-600 text-sm font-medium mt-4 block hover:text-blue-700">
                     View all →
@@ -132,7 +130,7 @@
         <!-- Scraping Status -->
         <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
             <div class="px-6 py-4 border-b border-gray-200">
-                <h2 class="text-xl font-bold text-gray-900">🔄 Scraping Status</h2>
+                <h2 class="text-xl font-bold text-gray-900">Scraping Status</h2>
             </div>
             <div class="p-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -315,11 +313,11 @@ document.getElementById('runScraperBtn').addEventListener('click', async functio
         const data = await response.json();
         
         if (data.success) {
-            alert('✓ ' + data.message);
+            alert(data.message);
             // Reload the page after 1 second to show updated data
             setTimeout(() => location.reload(), 1000);
         } else {
-            alert('✗ ' + data.message);
+            alert('Failed: ' + data.message);
             btn.disabled = false;
             btn.innerHTML = originalHtml;
         }

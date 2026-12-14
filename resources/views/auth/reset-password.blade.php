@@ -75,7 +75,7 @@
                         <!-- Password Strength Hint -->
                         <div class="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900 rounded-2xl">
                             <p class="text-xs font-bold text-amber-900 dark:text-amber-200">
-                                🔒 <strong>Password Tips:</strong> Use at least 8 characters, mix uppercase, lowercase, numbers, and symbols.
+                                <strong>Password tips:</strong> Use at least 8 characters, mix uppercase, lowercase, numbers, and symbols.
                             </p>
                         </div>
 
