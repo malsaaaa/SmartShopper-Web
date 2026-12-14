@@ -79,7 +79,7 @@ SmartShopper collects prices from retailer websites with Python scrapers, stores
 ## Project structure
 
 ```
-SmartShopper/
+SmartShopper-Web/
 ├── app/
 │   ├── Console/Commands/      # scraper:run, prices:import and other Artisan commands
 │   ├── Http/Controllers/      # Budget, Chat, Telegram bot, Admin, Price report, Product search
@@ -110,8 +110,8 @@ SmartShopper/
 ### Install
 
 ```bash
-git clone https://github.com/malsaaaa/SmartShopper.git
-cd SmartShopper
+git clone https://github.com/malsaaaa/SmartShopper-Web.git
+cd SmartShopper-Web
 
 composer install
 npm install
