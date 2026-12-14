@@ -4,11 +4,33 @@
 
 SmartShopper collects prices from retailer websites with Python scrapers, stores them in MySQL, and lets shoppers search, compare prices and plan a shopping budget. This is the web version of the project. The Flutter mobile app is in [smartshopper-mobile](https://github.com/malsaaaa/smartshopper-mobile).
 
-<!-- Add screenshots here, for example:
+## Screenshots
+
+### For shoppers
+
+| Marketplace | Search results |
+| :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Marketplace home page" width="440"> | <img src="docs/screenshots/search.png" alt="Product search results" width="440"> |
+
+| Product page and price history | Budget plan with spending warning |
+| :---: | :---: |
+| <img src="docs/screenshots/product.png" alt="Product detail page" width="440"> | <img src="docs/screenshots/budget-plan.png" alt="Budget plan page" width="440"> |
+
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="700">
+  <img src="docs/screenshots/chatbot.png" alt="Gemini shopping assistant chat widget" width="620">
 </p>
--->
+
+### For admins
+
+| Dashboard | Products |
+| :---: | :---: |
+| <img src="docs/screenshots/admin-dashboard.png" alt="Admin dashboard" width="440"> | <img src="docs/screenshots/admin-products.png" alt="Admin product list" width="440"> |
+
+<p align="center">
+  <img src="docs/screenshots/admin-scraper-settings.png" alt="Scraper settings page" width="620">
+</p>
+
+*Screenshots use the demo seed data on a local install.*
 
 ---
 
