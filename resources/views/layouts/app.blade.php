@@ -54,8 +54,8 @@
 
             <footer class="bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 py-10 mt-20">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <p class="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.3em]">
-                        &copy; {{ date('2025') }} SmartShopper &bull; Utility Finance Assistant
+                    <p class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                        &copy; {{ date('Y') }} SmartShopper. Compare prices and plan your budget.
                     </p>
                 </div>
             </footer>

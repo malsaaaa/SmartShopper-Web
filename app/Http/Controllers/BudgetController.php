@@ -20,23 +20,16 @@ use Illuminate\Support\Str;
 class BudgetController extends Controller
 {
     public function index() {
-        // Get one product from each price comparison category: Milo, Maggi, Coffee
-        $milo = Product::where('name', 'LIKE', '%Milo%')->with('prices')->first();
-        $maggi = Product::where('name', 'LIKE', '%Maggi%')->with('prices')->first();
-        $coffee = Product::where('name', 'LIKE', '%Coffee%')
-            ->orWhere('name', 'LIKE', '%Nescafé%')
-            ->orWhere('name', 'LIKE', '%Kopiko%')
-            ->orWhere('name', 'LIKE', '%Jacobs%')
-            ->orWhere('name', 'LIKE', '%Illy%')
-            ->orWhere('name', 'LIKE', '%Lavazza%')
-            ->orWhere('name', 'LIKE', '%Highlands%')
-            ->orWhere('name', 'LIKE', '%Kopi%')
-            ->with('prices')
-            ->first();
-        
-        // Create a collection with the three featured products
-        $products = collect([$milo, $maggi, $coffee])->filter();
-        
+        // Whole catalogue. Products priced by both retailers come first, since those are the ones that can be compared.
+        $products = Product::with('prices')->get()
+            ->sortBy([
+                fn($a, $b) => $b->prices->where('amount', '>', 0)->pluck('retailer_id')->unique()->count()
+                    <=> $a->prices->where('amount', '>', 0)->pluck('retailer_id')->unique()->count(),
+                ['category', 'asc'],
+                ['name', 'asc'],
+            ])
+            ->values();
+
         $budget = $this->getBudget();
 
         // Get retailers in a specific display order
@@ -87,6 +80,8 @@ class BudgetController extends Controller
         
         // Get retailer comparison for entire shopping list
         $retailerComparison = $recommendationService->getRetailerComparison($items);
+        // Store links for the "Shop at" buttons, keyed by retailer name
+        $retailerUrls = Retailer::whereNotNull('base_url')->pluck('base_url', 'name')->all();
 
         // Compute spending per category by mapping items back to products (fallback: General)
         $categoryTotals = [];
@@ -140,7 +135,7 @@ class BudgetController extends Controller
         $budgetHistory = $this->getBudgetHistory();
         $sharedWith = ShoppingListShare::where('user_id', Auth::id())->with('sharedWithUser')->get();
 
-        return view('budget-list', compact('budget', 'items', 'recommendations', 'totalSavings', 'categoryChartUrl', 'percentSpent', 'labels', 'data', 'colors', 'shoppingTips', 'budgetHistory', 'sharedWith', 'retailerComparison'));
+        return view('budget-list', compact('budget', 'items', 'recommendations', 'totalSavings', 'categoryChartUrl', 'percentSpent', 'labels', 'data', 'colors', 'shoppingTips', 'budgetHistory', 'sharedWith', 'retailerComparison', 'retailerUrls'));
     }
 
     public function show($id) {
@@ -175,7 +170,18 @@ class BudgetController extends Controller
         $chartConfig = ['type' => 'line', 'data' => ['labels' => $labels, 'datasets' => [['label' => 'Price', 'data' => $data, 'fill' => false, 'borderColor' => 'rgb(16,185,129)', 'tension' => 0.4]]]];
         $chartUrl = 'https://quickchart.io/chart?c=' . rawurlencode(json_encode($chartConfig));
 
-        return view('product-detail', compact('product', 'budget', 'chartUrl'));
+        // Lowest recorded price per day over the last 90 days. Only real checks: no filler points.
+        $history = $product->prices()
+            ->where('amount', '>', 0)
+            ->where('scraped_at', '>=', now()->subDays(90))
+            ->selectRaw('DATE(scraped_at) as date, MIN(amount) as amount')
+            ->groupBy('date')
+            ->orderBy('date')
+            ->get()
+            ->map(fn($r) => ['date' => $r->date, 'amount' => (float) $r->amount])
+            ->values();
+
+        return view('product-detail', compact('product', 'budget', 'chartUrl', 'history'));
     }
 
     public function search(Request $request) {

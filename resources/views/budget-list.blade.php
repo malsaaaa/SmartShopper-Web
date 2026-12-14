@@ -3,24 +3,19 @@
 @section('content')
     <div class="bg-gray-50 dark:bg-gray-900 min-h-screen pb-12 relative overflow-hidden" x-data="{ openModal: false, showClearConfirm: false, shareModal: false, editNotes: null, sortBy: 'name', filterWishlist: false, printMode: false }">
         
-        <!-- Background Image Overlay -->
-        <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-            <img src="{{ asset('images/2.jpg') }}" alt="background" class="w-full h-full object-cover opacity-10 dark:opacity-5">
-        </div>
-
         <!-- Content wrapper for proper z-index layering -->
         <div class="relative z-10">
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex justify-between items-center flex-wrap gap-4">
             <h1 class="text-3xl font-black text-gray-900 dark:text-white tracking-tighter">Budget Planning</h1>
             <div class="flex gap-4 flex-wrap">
-                <button @click="printMode = true; window.print();" class="p-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-purple-500 dark:hover:text-purple-400 transition-colors" title="Print list">
+                <button @click="printMode = true; window.print();" class="p-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors" title="Print list" aria-label="Print list">
                     <div style="width:20px; height:20px;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg></div>
                 </button>
-                <button @click="shareModal = true" class="p-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-blue-500 dark:hover:text-blue-400 transition-colors" title="Share list">
+                <button @click="shareModal = true" class="p-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-blue-500 dark:hover:text-blue-400 transition-colors" title="Share list" aria-label="Share list">
                     <div style="width:20px; height:20px;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C9.589 12.43 10.647 11.5 12 11.5c1.353 0 2.411.93 3.316 1.842m0 0a3 3 0 11-4.248-4.248m4.248 4.248L9.75 21H5.25V5.25h5.892m0 0a3 3 0 11-4.248-4.248"/></svg></div>
                 </button>
-                <button @click="openModal = true" class="p-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+                <button @click="openModal = true" class="p-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors" title="Edit monthly limit" aria-label="Edit monthly limit">
                     <div style="width:20px; height:20px;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></div>
                 </button>
             </div>
@@ -36,26 +31,26 @@
         @if($isCritical)
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
                 <div class="p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-lg shadow-sm">
-                    <p class="text-sm font-black text-red-600 dark:text-red-400">🚨 CRITICAL: You have exceeded your budget by RM{{ number_format($budget->current_spending - $budget->limit_amount, 2) }}</p>
+                    <p class="text-sm font-black text-red-600 dark:text-red-400">CRITICAL: You have exceeded your budget by RM{{ number_format($budget->current_spending - $budget->limit_amount, 2) }}</p>
                 </div>
             </div>
         @elseif($isHigh)
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
                 <div class="p-4 bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 rounded-lg shadow-sm">
-                    <p class="text-sm font-black text-amber-600 dark:text-amber-400">⚠️ WARNING: You're at {{ round($percentSpent) }}% of your budget. Remaining: RM{{ number_format($budget->limit_amount - $budget->current_spending, 2) }}</p>
+                    <p class="text-sm font-black text-amber-600 dark:text-amber-400">WARNING: You're at {{ round($percentSpent) }}% of your budget. Remaining: RM{{ number_format($budget->limit_amount - $budget->current_spending, 2) }}</p>
                 </div>
             </div>
         @elseif($percentSpent >= 50)
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
                 <div class="p-4 bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 rounded-lg shadow-sm">
-                    <p class="text-sm font-black text-blue-600 dark:text-blue-400">ℹ️ INFO: You're using {{ round($percentSpent) }}% of your budget. Keep tracking!</p>
+                    <p class="text-sm font-black text-blue-600 dark:text-blue-400">INFO: You're using {{ round($percentSpent) }}% of your budget. Keep tracking!</p>
                 </div>
             </div>
         @endif
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
             
-            <div class="lg:col-span-5 bg-white rounded-[2.5rem] p-10 shadow-sm border border-gray-100 h-fit">
+            <div class="lg:col-span-5 bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 h-fit">
                 <!-- Progress ring with threshold animation -->
                 @php
                     $ringColor = $isCritical ? '#EF4444' : ($isHigh ? '#F59E0B' : '#10B981');
@@ -75,7 +70,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Monthly Limit</h3>
-                        <span class="text-5xl font-black text-gray-900 leading-none">RM {{ number_format($budget->limit_amount, 2) }}</span>
+                        <span class="text-4xl font-black text-gray-900 leading-none whitespace-nowrap">RM {{ number_format($budget->limit_amount, 2) }}</span>
                     </div>
 
                     <div class="flex items-center gap-4">
@@ -90,10 +85,6 @@
                             <div class="absolute inset-0 flex items-center justify-center">
                                 <div class="text-sm font-black text-gray-900">{{ round($percentSpent) }}%</div>
                             </div>
-                        </div>
-                        <div class="text-right">
-                            <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Spent</div>
-                            <div class="font-black" style="color: {{ $ringColor }}">RM {{ number_format($budget->current_spending, 2) }}</div>
                         </div>
                     </div>
                 </div>
@@ -112,10 +103,13 @@
                 <!-- Category donut chart -->
                 <div class="mt-8">
                     <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Spending by Category</h4>
+                    @php $showDonut = !empty($labels) && is_array($labels) && count($labels) > 1; @endphp
                     <div class="flex items-center gap-6">
+                        @if($showDonut)
                         <div class="w-40">
                             <img src="{{ $categoryChartUrl }}" alt="Spending by category" class="w-full h-auto object-contain rounded-lg shadow-sm" />
                         </div>
+                        @endif
                         <div class="flex-1">
                             @if(!empty($labels) && is_array($labels))
                                 @foreach($labels as $i => $lbl)
@@ -139,7 +133,7 @@
                 <div class="bg-gray-900 px-10 py-6 flex justify-between items-center flex-wrap gap-4 no-print">
                     <span class="text-white text-[10px] font-black uppercase tracking-widest">Active Shopping List</span>
                     <div class="flex gap-2 flex-wrap">
-                        <button @click="showClearConfirm = true" class="text-[10px] font-black text-emerald-400 uppercase hover:text-red-400 transition-colors">
+                        <button @click="showClearConfirm = true" class="text-[10px] font-black text-gray-300 uppercase hover:text-red-400 transition-colors">
                             Clear List
                         </button>
                     </div>
@@ -150,24 +144,24 @@
                         <div x-show="!filterWishlist || !{{ $item->is_wishlist ? 'true' : 'false' }}" class="bg-gray-50 rounded-3xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between group hover:bg-white transition-all border border-transparent hover:border-emerald-100 gap-4">
                             <div class="flex items-center gap-6 flex-1 w-full">
                                 <!-- Product Image -->
-                                @if($item->image_url)
-                                    <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="w-20 h-20 rounded-2xl object-cover shadow-md flex-shrink-0 hover:shadow-lg transition-shadow" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
-                                @else
-                                    <div style="width:80px; height:80px;" class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl flex items-center justify-center text-emerald-500 shadow-md flex-shrink-0 hover:shadow-lg transition-shadow">
-                                        <svg style="width:40px; height:40px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                                    </div>
-                                @endif
+                                <!-- Placeholder icon sits under the photo and shows when the photo is missing or fails to load -->
+                                <div class="relative w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 flex items-center justify-center bg-emerald-50 text-emerald-400 border border-emerald-100">
+                                    <svg style="width:32px; height:32px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                                    @if($item->image_url)
+                                        <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                                    @endif
+                                </div>
 
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-2">
                                         <h4 class="font-black text-gray-900 leading-none mb-1">{{ $item->name }}</h4>
                                         @if($item->is_wishlist)
-                                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded font-bold">⭐ Wishlist</span>
+                                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded font-bold">Wishlist</span>
                                         @endif
                                     </div>
                                     <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">{{ $item->retailer }}</p>
                                     @if($item->notes)
-                                        <p class="text-[10px] text-blue-600 font-semibold mt-1 italic">📝 {{ $item->notes }}</p>
+                                        <p class="text-[10px] text-blue-600 font-semibold mt-1 italic">{{ $item->notes }}</p>
                                     @else
                                         <button @click="editNotes = {{ $item->id }}" class="text-[10px] text-gray-400 hover:text-gray-600 font-semibold mt-1 italic no-print">+ Add note</button>
                                     @endif
@@ -178,18 +172,18 @@
                             <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap sm:flex-nowrap no-print">
                                 <div class="flex items-center bg-white rounded-xl px-2 py-1 shadow-sm border border-gray-100">
                                     <form action="{{ route('budget.update', [$item->id, 'sub']) }}" method="POST">@csrf
-                                        <button class="p-2 text-gray-300 hover:text-red-500 transition-colors"><svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" d="M20 12H4"/></svg></button>
+                                        <button type="submit" aria-label="Decrease quantity" class="p-2 text-gray-300 hover:text-red-500 transition-colors"><svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" d="M20 12H4"/></svg></button>
                                     </form>
                                     <span class="px-4 font-black text-gray-900">{{ $item->quantity }}</span>
                                     <form action="{{ route('budget.update', [$item->id, 'add']) }}" method="POST">@csrf
-                                        <button class="p-2 text-gray-300 hover:text-emerald-500 transition-colors"><svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" d="M12 4v16m8-8H4"/></svg></button>
+                                        <button type="submit" aria-label="Increase quantity" class="p-2 text-gray-300 hover:text-emerald-500 transition-colors"><svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" d="M12 4v16m8-8H4"/></svg></button>
                                     </form>
                                 </div>
 
                                 <!-- Wishlist Toggle - REMOVED -->
 
                                 <form action="{{ route('budget.remove', $item->id) }}" method="POST" class="border-l pl-2 border-gray-100">@csrf
-                                    <button class="p-2 text-red-300 hover:text-red-500 transition-colors"><svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                                    <button type="submit" aria-label="Remove item" class="p-2 text-red-300 hover:text-red-500 transition-colors"><svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
                                 </form>
                             </div>
 
@@ -197,8 +191,7 @@
                             <button @click="editNotes = {{ $item->id }}" class="text-[10px] text-gray-400 hover:text-blue-600 font-semibold uppercase tracking-widest mt-2 sm:mt-0 self-end sm:self-auto no-print">Edit note</button>
                             @endif
 
-                            @if(isset($editNotes) && $editNotes === $item->id)
-                            <div class="w-full sm:col-span-2 mt-4 p-4 bg-blue-50 rounded-2xl border border-blue-100">
+                            <div x-show="editNotes === {{ $item->id }}" x-cloak class="w-full sm:col-span-2 mt-4 p-4 bg-blue-50 rounded-2xl border border-blue-100">
                                 <form action="{{ route('item.note', $item->id) }}" method="POST" class="space-y-3">
                                     @csrf
                                     <textarea name="notes" placeholder="Add a note (e.g., buy organic, check expiry)" class="w-full px-4 py-2 bg-white border-none rounded-lg text-sm font-semibold focus:ring-2 focus:ring-blue-500" rows="2">{{ $item->notes }}</textarea>
@@ -208,7 +201,6 @@
                                     </div>
                                 </form>
                             </div>
-                            @endif
                         </div>
                     @empty
                         <div class="text-center py-20 text-gray-300 font-bold italic border-2 border-dashed border-gray-100 rounded-[2.5rem]">
@@ -222,70 +214,62 @@
         <!-- Smart Recommendations Section - Retailer Comparison -->
         @if(!empty($retailerComparison))
         <div id="recommendations" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-            <h2 class="text-3xl font-black text-gray-900 tracking-tighter mb-2">💰 Smart Shopping Recommendations</h2>
+            <h2 class="text-3xl font-black text-gray-900 tracking-tighter mb-2">Smart Shopping Recommendations</h2>
             <p class="text-gray-500 font-semibold mb-6">Compare total cost of your entire shopping list across retailers</p>
             
             <div class="bg-white rounded-[2.5rem] p-8 shadow-lg border border-gray-100 overflow-hidden">
                 <!-- Retailer Comparison Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="grid grid-cols-1 {{ count($retailerComparison) >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2' }} gap-6 mb-8">
                     @foreach($retailerComparison as $comparison)
                     <div class="relative rounded-3xl p-8 border-2 transition-all {{ $comparison['is_cheapest'] ? 'bg-gradient-to-br from-emerald-50 to-green-50 border-emerald-500 shadow-lg' : 'bg-gray-50 border-gray-200 hover:border-gray-300' }}">
-                        <!-- Best Value Badge -->
-                        @if($comparison['is_cheapest'])
-                        <div class="absolute -top-4 -right-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-6 py-2 rounded-full font-black text-xs shadow-lg">
-                            ⭐ BEST VALUE
-                        </div>
-                        @endif
-
                         <!-- Retailer Name & Total -->
                         <div class="mb-6">
-                            <h3 class="text-2xl font-black text-gray-900 mb-2">🏪 {{ $comparison['retailer_name'] }}</h3>
+                            <h3 class="text-2xl font-black text-gray-900 mb-2">{{ $comparison['retailer_name'] }}</h3>
                             <div class="flex items-baseline gap-2">
                                 <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Total Cost:</span>
                                 <span class="text-4xl font-black {{ $comparison['is_cheapest'] ? 'text-emerald-600' : 'text-gray-600' }}">RM {{ number_format($comparison['total_cost'], 2) }}</span>
                             </div>
-                            <p class="text-xs text-gray-500 font-semibold mt-2">📦 {{ $comparison['item_count'] }} items in your list</p>
+                            <p class="text-xs text-gray-500 font-semibold mt-2">{{ $comparison['item_count'] }} items in your list</p>
                         </div>
 
                         <!-- Savings Info -->
                         @if($comparison['savings_vs_most_expensive'] > 0)
                         <div class="bg-white rounded-2xl p-4 mb-4 border border-gray-200">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-gray-600 uppercase tracking-widest">You Save:</span>
+                                <span class="text-xs font-bold text-gray-600 uppercase tracking-widest">You save</span>
                                 <div class="text-right">
                                     <p class="text-2xl font-black text-emerald-600">RM {{ number_format($comparison['savings_vs_most_expensive'], 2) }}</p>
-                                    <p class="text-xs font-bold text-emerald-500">{{ $comparison['savings_percentage'] }}% off</p>
+                                    <p class="text-xs font-bold text-emerald-600">{{ $comparison['savings_percentage'] }}% less than {{ end($retailerComparison)['retailer_name'] }}</p>
                                 </div>
                             </div>
                         </div>
                         @endif
 
                         <!-- Action Button -->
-                        <a href="#" class="w-full py-4 bg-gradient-to-r {{ $comparison['is_cheapest'] ? 'from-emerald-500 to-teal-500 text-white hover:shadow-lg' : 'from-gray-300 to-gray-400 text-gray-700 hover:from-gray-400 hover:to-gray-500' }} rounded-2xl font-black text-xs uppercase tracking-widest text-center transition-all block">
-                            {{ $comparison['is_cheapest'] ? '✓ Shop at ' . $comparison['retailer_name'] : 'Compare' }}
+                        @php $storeUrl = $retailerUrls[$comparison['retailer_name']] ?? null; @endphp
+                        @if($storeUrl)
+                        <a href="{{ $storeUrl }}" target="_blank" rel="noopener noreferrer" class="w-full py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-center transition-colors block {{ $comparison['is_cheapest'] ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50' }}">
+                            {{ $comparison['is_cheapest'] ? 'Shop at ' : 'Visit ' }}{{ $comparison['retailer_name'] }} ↗
                         </a>
+                        @endif
                     </div>
                     @endforeach
                 </div>
 
-                <!-- Total Savings Summary -->
-                @php
-                    $cheapestTotal = $retailerComparison[0]['total_cost'] ?? 0;
-                    $mostExpensiveTotal = end($retailerComparison)['total_cost'] ?? 0;
-                    $maxSavings = $mostExpensiveTotal - $cheapestTotal;
-                @endphp
-                
-                @if($maxSavings > 0)
-                <div class="bg-gradient-to-r from-emerald-100 to-teal-100 border-2 border-emerald-500 rounded-2xl p-6 text-center mb-8">
-                    <p class="text-sm font-bold text-emerald-900 uppercase tracking-widest mb-2">💚 Maximum Savings Potential</p>
-                    <p class="text-4xl font-black text-emerald-700">RM {{ number_format($maxSavings, 2) }}</p>
-                    <p class="text-xs text-emerald-600 font-semibold mt-2">by shopping at {{ $retailerComparison[0]['retailer_name'] }} instead of {{ end($retailerComparison)['retailer_name'] }}</p>
-                </div>
-                @endif
-
                 <!-- Items Breakdown for Cheapest Retailer -->
                 <div class="border-t-2 border-gray-200 pt-8">
-                    <h3 class="text-lg font-black text-gray-900 mb-4">📋 Best Prices at {{ $retailerComparison[0]['retailer_name'] }}</h3>
+                    <h3 class="text-lg font-black text-gray-900 mb-4">Best Prices at {{ $retailerComparison[0]['retailer_name'] }}</h3>
+                    @php
+                        // Only show the "Cheaper Alternative" column when at least one item is cheaper elsewhere
+                        $hasAlt = false;
+                        foreach ($retailerComparison[0]['items'] as $baseItem) {
+                            foreach ($retailerComparison as $other) {
+                                foreach ($other['items'] as $otherItem) {
+                                    if ($otherItem['name'] === $baseItem['name'] && $otherItem['price'] < $baseItem['price']) { $hasAlt = true; }
+                                }
+                            }
+                        }
+                    @endphp
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
                             <thead class="bg-gray-50 text-xs font-black text-gray-600 uppercase tracking-widest">
@@ -294,7 +278,7 @@
                                     <th class="px-4 py-3 text-right">Qty</th>
                                     <th class="px-4 py-3 text-right">Price</th>
                                     <th class="px-4 py-3 text-right">Subtotal</th>
-                                    <th class="px-4 py-3">Cheaper Alternative</th>
+                                    @if($hasAlt)<th class="px-4 py-3">Cheaper Alternative</th>@endif
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-100">
@@ -320,15 +304,17 @@
                                     <td class="px-4 py-3 text-right font-bold text-gray-600">{{ $item['quantity'] }}</td>
                                     <td class="px-4 py-3 text-right font-bold text-emerald-600">RM {{ number_format($item['price'], 2) }}</td>
                                     <td class="px-4 py-3 text-right font-black text-gray-900">RM {{ number_format($item['subtotal'], 2) }}</td>
+                                    @if($hasAlt)
                                     <td class="px-4 py-3">
                                         @if($cheapestRetailer && $savings > 0)
                                             <span class="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold">
-                                                💰 Save RM {{ number_format($savings, 2) }} at {{ $cheapestRetailer }}
+                                                Save RM {{ number_format($savings, 2) }} at {{ $cheapestRetailer }}
                                             </span>
                                         @else
                                             <span class="text-gray-400 text-xs">Best price ✓</span>
                                         @endif
                                     </td>
+                                    @endif
                                 </tr>
                                 @endforeach
                             </tbody>
@@ -336,7 +322,7 @@
                                 <tr>
                                     <td colspan="3" class="px-4 py-4 text-right font-black text-gray-900 uppercase tracking-widest">Total:</td>
                                     <td class="px-4 py-4 text-right font-black text-lg text-emerald-600">RM {{ number_format(array_sum(array_column($retailerComparison[0]['items'], 'subtotal')), 2) }}</td>
-                                    <td class="px-4 py-4"></td>
+                                    @if($hasAlt)<td class="px-4 py-4"></td>@endif
                                 </tr>
                                 @php
                                     // Calculate total if buying from cheapest alternative for each item
@@ -360,7 +346,7 @@
                                 @endphp
                                 @if($totalSavings > 0)
                                 <tr class="bg-orange-50 border-t border-orange-200">
-                                    <td colspan="3" class="px-4 py-4 text-right font-black text-orange-900 uppercase tracking-widest">💰 Alternative Total (Best Prices):</td>
+                                    <td colspan="3" class="px-4 py-4 text-right font-black text-orange-900 uppercase tracking-widest">Alternative total (best prices):</td>
                                     <td class="px-4 py-4 text-right font-black text-lg text-orange-600">RM {{ number_format($alternativeTotal, 2) }}</td>
                                     <td class="px-4 py-4 text-right font-black text-orange-600 text-sm">Save: RM {{ number_format($totalSavings, 2) }}</td>
                                 </tr>
@@ -374,11 +360,11 @@
         @endif
         @if(!empty($shoppingTips))
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-            <h2 class="text-2xl font-black text-gray-900 tracking-tighter mb-6">💡 Shopping Tips</h2>
+            <h2 class="text-2xl font-black text-gray-900 tracking-tighter mb-6">Shopping Tips</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 @foreach($shoppingTips as $tip)
                 <div class="bg-white rounded-[2rem] p-6 border border-gray-100 shadow-sm">
-                    <div class="text-3xl mb-3">{{ $tip['icon'] }}</div>
+                    <div class="w-10 h-10 mb-3 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center" aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg></div>
                     <h3 class="font-black text-gray-900 mb-2">{{ $tip['title'] }}</h3>
                     <p class="text-sm text-gray-600 font-semibold">{{ $tip['message'] }}</p>
                 </div>
@@ -390,7 +376,7 @@
         <!-- Budget History Section -->
         @if(!empty($budgetHistory) && $budgetHistory->count() > 0)
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-            <h2 class="text-2xl font-black text-gray-900 tracking-tighter mb-6">📊 Budget History (Last 30 Days)</h2>
+            <h2 class="text-2xl font-black text-gray-900 tracking-tighter mb-6">Budget History (Last 30 Days)</h2>
             <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left">
