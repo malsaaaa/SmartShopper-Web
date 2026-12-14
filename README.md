@@ -38,6 +38,7 @@ SmartShopper collects prices from retailer websites with Python scrapers, stores
 
 ### For shoppers
 - **Price comparison.** Search a product and see its price at each retailer, with links to the retailer's page.
+- **Search.** Every word you type must match a product's name or category. Filter by category, sort by best match, lowest price, biggest saving or name, and add the cheapest offer to your plan. Live Shopee results are fetched only when you click "Search Shopee", so a slow crawler never delays the page.
 - **Shopping and budget lists.** Add items with quantities, notes, wishlist marks and photos, set a spending limit, and watch the running total. Lists can be shared with other users.
 - **Price alerts.** Set a target price on a product page. When the lowest price reaches it, you get a Telegram message (if your account is linked) or an email. Alerts are checked hourly by `php artisan alerts:check` and re-arm if the price rises again.
 - **Price reports.** Report a wrong or outdated price. Admins review the reports.
@@ -196,10 +197,11 @@ For automatic scraping, run the Laravel scheduler (`php artisan schedule:work` i
 php artisan test
 ```
 
-The suite covers the budget list, price reports, price alerts, profile pages, the main public pages, login and register form behaviour, and the Telegram security checks. Tests run on an in-memory SQLite database (enable the `pdo_sqlite` PHP extension), so they never touch your MySQL data.
+The suite covers the budget list, price reports, price alerts, search (multi-word queries, filters, sorting), profile pages, the main public pages, login and register form behaviour, and the Telegram security checks. Tests run on an in-memory SQLite database (enable the `pdo_sqlite` PHP extension), so they never touch your MySQL data.
 
 ## Limitations
 
+- **Live Shopee search is optional and may return nothing.** It depends on the crawler, which needs the Python dependencies and often gets blocked. The database results always show.
 - **Scraping is fragile.** Retailer sites change their layout and use bot detection, so scrapers need maintenance. Shopee in particular is difficult to scrape reliably.
 - **Price alerts need the scheduler.** Run `php artisan schedule:work` (or a cron entry) so `alerts:check` runs. Email alerts also need working `MAIL_*` settings.
 - **The demo seed has no product photos.** Pages show a placeholder icon until an `image_url` is set for a product.
