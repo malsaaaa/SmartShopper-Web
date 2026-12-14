@@ -186,90 +186,93 @@ class BudgetController extends Controller
         return view('product-detail', compact('product', 'budget', 'chartUrl', 'history', 'alert'));
     }
 
+    /**
+     * Words that should also match related brands, so "coffee" finds Nescafe, Kopiko and so on.
+     */
+    private const SEARCH_ALIASES = [
+        'coffee' => ['nescafé', 'nescafe', 'kopiko', 'kopi', 'jacobs', 'illy', 'lavazza', 'highlands'],
+    ];
+
     public function search(Request $request) {
-        $query = $request->input('query');
-        $category = $request->input('category');
-        $source = $request->input('source', 'shopee'); // Default to shopee for real data
-        
-        $products = [];
-        $crawledProducts = [];
-        $crawlDuration = 0;
-        $useDatabase = false;
-        
-        // Check if query matches milo, maggi, or coffee - search database first
-        $lowerQuery = strtolower(trim($query));
-        if (in_array($lowerQuery, ['milo', 'maggi', 'coffee'])) {
-            $useDatabase = true;
-            $source = 'database';
-            
-            // Search database for matching products
-            if ($lowerQuery === 'milo') {
-                $products = Product::where('name', 'LIKE', '%Milo%')->with('prices')->get();
-            } elseif ($lowerQuery === 'maggi') {
-                $products = Product::where('name', 'LIKE', '%Maggi%')->with('prices')->get();
-            } elseif ($lowerQuery === 'coffee') {
-                $products = Product::where('name', 'LIKE', '%Coffee%')
-                    ->orWhere('name', 'LIKE', '%Nescafé%')
-                    ->orWhere('name', 'LIKE', '%Kopiko%')
-                    ->orWhere('name', 'LIKE', '%Jacobs%')
-                    ->orWhere('name', 'LIKE', '%Illy%')
-                    ->orWhere('name', 'LIKE', '%Lavazza%')
-                    ->orWhere('name', 'LIKE', '%Highlands%')
-                    ->orWhere('name', 'LIKE', '%Kopi%')
-                    ->with('prices')
-                    ->get();
-            }
-        } else {
-            // Crawl Shopee for products (only if query is provided)
-            if (!empty(trim($query))) {
-                $startTime = microtime(true);
-                
-                $crawlerService = new ShopeeCrawlerService();
-                $crawledData = $crawlerService->search(trim($query), 10); // Limit to 10 products
-                $crawledProducts = $crawlerService->formatProducts($crawledData);
-                
-                $crawlDuration = round((microtime(true) - $startTime) * 1000); // ms
-                
-                // Log crawler status
-                \Log::info('Shopee Crawler Results', [
-                    'query' => $query,
-                    'product_count' => count($crawledProducts),
-                    'crawl_duration_ms' => $crawlDuration,
-                    'first_product' => $crawledProducts[0] ?? null
-                ]);
-            }
-            
-            // Search database products if requested
-            if ($source === 'all' || $source === 'database') {
-                $productsQuery = Product::with('prices')->where('name', 'LIKE', "%{$query}%");
-                
-                if ($category) {
-                    $productsQuery->where('category', $category);
+        $query = trim((string) $request->input('query', ''));
+        $category = $request->input('category') ?: null;
+        $sort = in_array($request->input('sort'), ['price', 'saving', 'name'], true) ? $request->input('sort') : 'relevance';
+
+        $like = fn (string $term) => '%' . addcslashes($term, '\\%_') . '%';
+        $terms = array_values(array_filter(preg_split('/\s+/', mb_strtolower($query)) ?: []));
+
+        // Every word must match the name or category; a word may also match its aliases
+        $base = Product::query()->with('prices.retailer');
+        foreach ($terms as $term) {
+            $words = array_merge([$term], self::SEARCH_ALIASES[$term] ?? []);
+            $base->where(function ($q) use ($words, $like) {
+                foreach ($words as $w) {
+                    $q->orWhere('name', 'LIKE', $like($w))->orWhere('category', 'LIKE', $like($w));
                 }
-                
-                $products = $productsQuery->get(); // Keep as Collection, not array
+            });
+        }
+
+        $browsing = $query !== '' || $category;
+        $matches = $browsing ? $base->get() : collect();
+
+        // Category chips show how many results each category would give for this query
+        $categoryCounts = $matches->groupBy('category')->map->count()->sortKeys();
+        if ($category) {
+            $matches = $matches->where('category', $category)->values();
+        }
+
+        // Work out each product's offers once, for display and sorting
+        $matches->each(function ($product) {
+            $offers = $product->prices->filter(fn ($p) => (float) $p->amount > 0)->sortBy('amount')->values();
+            $product->setAttribute('offers', $offers);
+            $product->setAttribute('lowest', $offers->first());
+            $product->setAttribute('saving', $offers->count() > 1 ? (float) $offers->last()->amount - (float) $offers->first()->amount : 0);
+        });
+
+        $lowerQuery = mb_strtolower($query);
+        $matches = match ($sort) {
+            'price' => $matches->sortBy(fn ($p) => [$p->lowest ? 0 : 1, (float) ($p->lowest?->amount ?? 0)]),
+            'saving' => $matches->sortByDesc('saving'),
+            'name' => $matches->sortBy(fn ($p) => mb_strtolower($p->name)),
+            // Names that start with the query first, then the rest alphabetically
+            default => $matches->sortBy(fn ($p) => [str_starts_with(mb_strtolower($p->name), $lowerQuery) ? 0 : 1, mb_strtolower($p->name)]),
+        };
+
+        $perPage = 20;
+        $page = max(1, (int) $request->input('page', 1));
+        $products = new \Illuminate\Pagination\LengthAwarePaginator(
+            $matches->values()->forPage($page, $perPage)->values(),
+            $matches->count(),
+            $perPage,
+            $page,
+            ['path' => $request->url(), 'query' => $request->except('page')]
+        );
+
+        // Shopee is searched only on request, so a slow or blocked crawler never delays the page
+        $shopeeRequested = $query !== '' && $request->boolean('shopee');
+        $crawledProducts = [];
+        if ($shopeeRequested) {
+            try {
+                $crawler = new ShopeeCrawlerService();
+                $crawledProducts = $crawler->formatProducts($crawler->search($query, 10));
+            } catch (\Throwable $e) {
+                \Log::warning('Shopee search failed', ['query' => $query, 'error' => $e->getMessage()]);
             }
         }
-        
-        // Get all available categories for filter
-        $allCategories = Product::select('category')->distinct()->orderBy('category')->pluck('category');
-        $budget = $this->getBudget();
-        
-        // Get retailers for price comparison
-        $retailerNames = ['Mydin', 'Shopee'];
-        $retailers = collect($retailerNames)->map(fn($name) => Retailer::where('name', $name)->first())->filter()->values();
 
-        return view('search', compact(
-            'products', 
-            'budget', 
-            'query', 
-            'category', 
-            'allCategories',
-            'crawledProducts',
-            'crawlDuration',
-            'source',
-            'retailers'
-        ));
+        $allCategories = Product::select('category')->distinct()->orderBy('category')->pluck('category');
+
+        return view('search', [
+            'products' => $products,
+            'total' => $matches->count(),
+            'query' => $query,
+            'category' => $category,
+            'sort' => $sort,
+            'categoryCounts' => $categoryCounts,
+            'allCategories' => $allCategories,
+            'shopeeRequested' => $shopeeRequested,
+            'crawledProducts' => $crawledProducts,
+        ]);
     }
 
     public function check(Request $request) {
