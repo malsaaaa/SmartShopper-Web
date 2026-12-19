@@ -14,17 +14,23 @@ SmartShopper collects prices from retailer websites with Python scrapers, stores
 | :---: | :---: |
 | <img src="docs/screenshots/home.png" alt="Marketplace home page" width="440"> | <img src="docs/screenshots/search.png" alt="Product search results" width="440"> |
 
-| Product page and price history | Budget plan with spending warning |
+| Product page with a price alert | Budget plan with spending warning |
 | :---: | :---: |
-| <img src="docs/screenshots/product.png" alt="Product detail page" width="440"> | <img src="docs/screenshots/budget-plan.png" alt="Budget plan page" width="440"> |
+| <img src="docs/screenshots/product.png" alt="Product page with offers, price alert and price history" width="440"> | <img src="docs/screenshots/budget-plan.png" alt="Budget plan page" width="440"> |
 
 <p align="center">
   <img src="docs/screenshots/chatbot.png" alt="Gemini shopping assistant chat widget" width="620">
 </p>
 
+### On a phone
+
+| Search results | Navigation menu |
+| :---: | :---: |
+| <img src="docs/screenshots/mobile-search.png" alt="Search results on a phone" width="240"> | <img src="docs/screenshots/mobile-menu.png" alt="Mobile navigation menu" width="240"> |
+
 ### For admins
 
-| Dashboard | Products |
+| Dashboard with the section menu | Products |
 | :---: | :---: |
 | <img src="docs/screenshots/admin-dashboard.png" alt="Admin dashboard" width="440"> | <img src="docs/screenshots/admin-products.png" alt="Admin product list" width="440"> |
 
@@ -32,7 +38,7 @@ SmartShopper collects prices from retailer websites with Python scrapers, stores
   <img src="docs/screenshots/admin-scraper-settings.png" alt="Scraper settings page" width="620">
 </p>
 
-*Screenshots use the demo seed data on a local install.*
+*Screenshots use the demo seed data, which has no product photos, so placeholders show. They were taken on a local install.*
 
 ---
 
@@ -49,9 +55,10 @@ SmartShopper collects prices from retailer websites with Python scrapers, stores
 - **Accounts.** Registration, email verification, password reset, profile page and profile picture (Laravel Breeze).
 
 ### For admins
-- Manage **products**, **retailers** (with logos), and **prices**.
+- A section menu on every page, with a count of pending price reports.
+- Manage **products**, **retailers** (with logos), and **prices**. Deleting a product or price asks for confirmation.
 - Review **price reports** and update their status.
-- Manage **users**, including who is an admin.
+- Manage **users**, including who is an admin (with a confirmation before a role changes).
 - **Scraper settings:** turn automatic scraping on or off, choose the frequency and time, and see the last run's status.
 
 ### Data collection
@@ -97,6 +104,8 @@ SmartShopper-Web/
 ├── scrapers/                  # Python scrapers (see scrapers/README.md)
 ├── docs/                      # Setup notes for the chatbot, scheduler and Telegram bot
 ├── tests/                     # PHPUnit feature and unit tests
+├── Dockerfile, docker/        # Image and start script for the Render demo
+├── render.yaml                # Render blueprint for the demo site
 ├── firecrawl_mcp_server.py    # Firecrawl helper used by the Shopee scraper
 ├── *.json                     # Sample scrape results used as seed data
 └── requirements.txt           # Python dependencies
@@ -215,7 +224,7 @@ For automatic scraping, run the Laravel scheduler (`php artisan schedule:work` i
 php artisan test
 ```
 
-The suite covers the budget list, price reports, price alerts, demo seeding, search (multi-word queries, filters, sorting), profile pages, the main public pages, login and register form behaviour, and the Telegram security checks. Tests run on an in-memory SQLite database (enable the `pdo_sqlite` PHP extension), so they never touch your MySQL data.
+The suite covers the budget list, price reports, price alerts, admin pages and permissions, demo seeding, search (multi-word queries, filters, sorting), profile pages, the main public pages, login and register form behaviour, and the Telegram security checks. Tests run on an in-memory SQLite database (enable the `pdo_sqlite` PHP extension), so they never touch your MySQL data.
 
 ## Limitations
 
