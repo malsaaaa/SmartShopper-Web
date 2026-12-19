@@ -1,0 +1,18 @@
+# Render blueprint for the public demo site (free plan).
+# The demo runs on a SQLite database that is re-seeded on every start, so accounts
+# created by visitors disappear when the service restarts or sleeps and wakes.
+services:
+  - type: web
+    name: smartshopper-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /about
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: DEMO_MODE
+        value: "true"
+      - key: APP_NAME
+        value: SmartShopper

@@ -9,13 +9,18 @@ class UserSeeder extends Seeder
 {
 public function run()
 {
-    // Demo accounts have well-known passwords, so never create them in production
-    if (app()->environment('production')) {
+    // Demo accounts have well-known passwords. In production they are skipped, except for a
+    // public demo site (DEMO_MODE=true), which gets the shopper account only, never an admin.
+    $production = app()->environment('production');
+    $demoSite = filter_var(env('DEMO_MODE', false), FILTER_VALIDATE_BOOLEAN);
+
+    if ($production && !$demoSite) {
         $this->command?->warn('Skipping demo users in production.');
         return;
     }
 
-    // 1. Create Admin User
+    // 1. Create Admin User (never on a public demo site)
+    if (!$production) {
     $admin = \App\Models\User::create([
         'name' => 'Admin',
         'email' => 'admin@smartshopper.com',
@@ -29,6 +34,7 @@ public function run()
         'limit_amount' => 10000.00,
         'current_spending' => 0.00,
     ]);
+    }
 
     // 3. Create a Test User
     $user = \App\Models\User::create([

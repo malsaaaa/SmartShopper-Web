@@ -164,6 +164,21 @@ To use the Telegram bot behind a tunnel such as ngrok, set `TELEGRAM_WEBHOOK_URL
 
 > **The seeders create two demo accounts** (an admin and a student) with simple passwords that appear in `database/seeders/UserSeeder.php`. They are skipped when `APP_ENV=production`. Never keep them on a public server.
 
+### Deploy a live demo on Render
+
+The repository includes a `Dockerfile` and a `render.yaml` blueprint for a free public demo. The demo runs on a SQLite database that is rebuilt and seeded with the sample products every time the service starts, so it needs no database server and no scraper.
+
+1. Push the repository to GitHub.
+2. In [Render](https://render.com/), choose **New > Blueprint**, pick this repository, and apply the blueprint. The first build takes several minutes.
+3. Open the `onrender.com` address Render shows. Optionally set `APP_KEY` (the output of `php artisan key:generate --show`) in the service's environment so logins survive restarts.
+
+What to expect from a demo deployment:
+- The free plan **sleeps after about 15 minutes without traffic**, and the first visit afterwards takes up to a minute to wake it.
+- **Data resets on every restart.** Accounts that visitors register disappear. The shopper demo account (`student@test.com` / `password`) is recreated each time. No admin account exists on the demo.
+- The scraper, the Telegram bot, price-alert delivery and the Gemini chat are not set up. Add the keys and a real database if you want them.
+
+For a production site, use a managed MySQL database, remove `DEMO_MODE`, and run the scheduler.
+
 ### Run the scraper
 
 ```bash
@@ -197,7 +212,7 @@ For automatic scraping, run the Laravel scheduler (`php artisan schedule:work` i
 php artisan test
 ```
 
-The suite covers the budget list, price reports, price alerts, search (multi-word queries, filters, sorting), profile pages, the main public pages, login and register form behaviour, and the Telegram security checks. Tests run on an in-memory SQLite database (enable the `pdo_sqlite` PHP extension), so they never touch your MySQL data.
+The suite covers the budget list, price reports, price alerts, demo seeding, search (multi-word queries, filters, sorting), profile pages, the main public pages, login and register form behaviour, and the Telegram security checks. Tests run on an in-memory SQLite database (enable the `pdo_sqlite` PHP extension), so they never touch your MySQL data.
 
 ## Limitations
 

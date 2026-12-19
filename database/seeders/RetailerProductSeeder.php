@@ -12,17 +12,13 @@ class RetailerProductSeeder extends Seeder
 {
     public function run()
     {
-        // Disable foreign key checks
-        \DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        
-        // Clear old retailers and products (delete in correct order due to foreign keys)
+        // Clear old retailers and products (works on MySQL and SQLite)
+        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
         Price::truncate();
         ShoppingItem::truncate();
         Product::truncate();
         Retailer::truncate();
-        
-        // Re-enable foreign key checks
-        \DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
 
         // Retailers - Only Mydin & Shopee
         $retailers = [
