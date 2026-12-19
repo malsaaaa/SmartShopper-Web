@@ -51,6 +51,34 @@
                 </div>
             </nav>
 
+            @php
+                $pendingReports = \App\Models\PriceReport::where('status', 'pending')->count();
+                $adminLinks = [
+                    ['Dashboard', 'admin.dashboard', 'admin.dashboard'],
+                    ['Products', 'admin.products', 'admin.products*'],
+                    ['Retailers', 'admin.retailers', 'admin.retailers*'],
+                    ['Prices', 'admin.prices', 'admin.prices*'],
+                    ['Reports', 'admin.reports', 'admin.reports*'],
+                    ['Users', 'admin.users', 'admin.users*'],
+                    ['Scraper', 'admin.scraper.settings', 'admin.scraper*'],
+                ];
+            @endphp
+            <div class="bg-white border-b border-gray-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <nav class="flex gap-1 overflow-x-auto -mb-px" aria-label="Admin sections">
+                        @foreach($adminLinks as [$label, $route, $pattern])
+                            <a href="{{ route($route) }}" @if(request()->routeIs($pattern)) aria-current="page" @endif
+                               class="shrink-0 px-3 py-3 text-sm font-semibold border-b-2 {{ request()->routeIs($pattern) ? 'border-blue-600 text-blue-700' : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300' }}">
+                                {{ $label }}
+                                @if($route === 'admin.reports' && $pendingReports > 0)
+                                    <span class="ml-1 inline-block rounded-full bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 align-middle">{{ $pendingReports }}</span>
+                                @endif
+                            </a>
+                        @endforeach
+                    </nav>
+                </div>
+            </div>
+
             <main>
                 @if (session('success'))
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
@@ -75,8 +103,8 @@
 
             <footer class="bg-white border-t border-gray-200 py-6 mt-20">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">
-                        &copy; {{ date('Y') }} SmartShopper Admin Panel
+                    <p class="text-xs text-gray-500">
+                        &copy; {{ date('Y') }} SmartShopper admin
                     </p>
                 </div>
             </footer>

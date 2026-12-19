@@ -12,24 +12,24 @@
     <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <!-- Filter -->
         <div class="bg-white rounded-lg shadow p-6 mb-6">
-            <form method="GET" action="{{ route('admin.prices') }}" class="flex flex-wrap gap-4">
-                <select name="product_id" class="px-4 py-2 border border-gray-300 rounded-lg">
+            <form method="GET" action="{{ route('admin.prices') }}" class="flex flex-col md:flex-row md:flex-wrap gap-3 md:gap-4">
+                <select name="product_id" class="w-full md:w-auto max-w-full px-4 py-2 border border-gray-300 rounded-lg">
                     <option value="">All Products</option>
                     @foreach($products as $id => $name)
                         <option value="{{ $id }}" {{ request('product_id') == $id ? 'selected' : '' }}>{{ $name }}</option>
                     @endforeach
                 </select>
                 
-                <select name="retailer_id" class="px-4 py-2 border border-gray-300 rounded-lg">
+                <select name="retailer_id" class="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg">
                     <option value="">All Retailers</option>
                     @foreach($retailers as $id => $name)
                         <option value="{{ $id }}" {{ request('retailer_id') == $id ? 'selected' : '' }}>{{ $name }}</option>
                     @endforeach
                 </select>
 
-                <input type="number" name="min_price" step="0.01" placeholder="Min Price (RM)" class="px-4 py-2 border border-gray-300 rounded-lg" value="{{ request('min_price', '') }}">
+                <input type="number" name="min_price" step="0.01" placeholder="Min Price (RM)" class="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg" value="{{ request('min_price', '') }}">
                 
-                <input type="number" name="max_price" step="0.01" placeholder="Max Price (RM)" class="px-4 py-2 border border-gray-300 rounded-lg" value="{{ request('max_price', '') }}">
+                <input type="number" name="max_price" step="0.01" placeholder="Max Price (RM)" class="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg" value="{{ request('max_price', '') }}">
                 
                 <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
                     Filter
@@ -41,7 +41,7 @@
             </form>
         </div>
 
-        <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
@@ -56,7 +56,7 @@
                 <tbody class="bg-white divide-y divide-gray-200">
                     @forelse($prices as $price)
                         <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $price->product->name }}</td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900 min-w-[16rem] break-words">{{ $price->product->name }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $price->retailer->name }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">RM {{ number_format($price->amount, 2) }}</td>
                             <td class="px-6 py-4 text-sm text-gray-600">
@@ -72,13 +72,13 @@
                                 <form action="{{ route('admin.prices.delete', $price) }}" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" onclick="return confirm('Remove this product from {{ str_replace("'", "\\'", $price->retailer->name) }}?')" class="text-red-600 hover:text-red-900 font-medium">Delete</button>
+                                    <button type="submit" onclick="return confirm({{ \Illuminate\Support\Js::from('Remove the ' . $price->retailer->name . ' price (RM ' . number_format($price->amount, 2) . ') for "' . $price->product->name . '"?') }})" class="text-red-600 hover:text-red-900 font-medium">Delete</button>
                                 </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-4 text-center text-gray-600">No prices found</td>
+                            <td colspan="6" class="px-6 py-8 text-center text-gray-600">No prices match. <a href="{{ route('admin.prices') }}" class="text-blue-600 hover:text-blue-900">Reset the filters</a>.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -86,36 +86,8 @@
         </div>
 
         <!-- Pagination -->
-        @php
-            $totalPages = ceil($prices->total() / $prices->perPage());
-            $currentPage = $prices->currentPage();
-        @endphp
-        <div class="mt-8 flex items-center justify-between">
-            <div class="text-sm text-gray-600">
-                Page <span class="font-bold">{{ $currentPage }}</span> of 
-                <span class="font-bold">{{ $totalPages }}</span>
-            </div>
-            <div class="flex gap-2">
-                @if($prices->onFirstPage())
-                    <button disabled class="px-4 py-2 bg-gray-200 text-gray-400 rounded-lg cursor-not-allowed">← Previous</button>
-                @else
-                    <a href="{{ $prices->previousPageUrl() }}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">← Previous</a>
-                @endif
-
-                @for($i = 1; $i <= $totalPages; $i++)
-                    @if($i == $currentPage)
-                        <button disabled class="px-4 py-2 bg-blue-600 text-white rounded-lg font-bold">{{ $i }}</button>
-                    @else
-                        <a href="{{ $prices->url($i) }}" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">{{ $i }}</a>
-                    @endif
-                @endfor
-
-                @if($prices->hasMorePages())
-                    <a href="{{ $prices->nextPageUrl() }}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Next →</a>
-                @else
-                    <button disabled class="px-4 py-2 bg-gray-200 text-gray-400 rounded-lg cursor-not-allowed">Next →</button>
-                @endif
-            </div>
+        <div class="mt-4">
+            {{ $prices->links() }}
         </div>
     </div>
 </div>

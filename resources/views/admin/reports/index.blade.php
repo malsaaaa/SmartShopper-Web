@@ -12,7 +12,7 @@
     <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <!-- Filter -->
         <div class="bg-white rounded-lg shadow p-6 mb-6">
-            <form method="GET" action="{{ route('admin.reports') }}" class="flex gap-4">
+            <form method="GET" action="{{ route('admin.reports') }}" class="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <select name="status" class="px-4 py-2 border border-gray-300 rounded-lg">
                     <option value="">All Status</option>
                     <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
@@ -26,7 +26,7 @@
             </form>
         </div>
 
-        <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
@@ -112,7 +112,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-4 text-center text-gray-600">No reports found</td>
+                            <td colspan="6" class="px-6 py-8 text-center text-gray-600">No reports to review. Users can report a wrong price from any product page.</td>
                         </tr>
                     @endforelse
                 </tbody>
