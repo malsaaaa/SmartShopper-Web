@@ -4,6 +4,8 @@
 
 SmartShopper collects prices from retailer websites with Python scrapers, stores them in MySQL, and lets shoppers search, compare prices and plan a shopping budget. This is the web version of the project. The Flutter mobile app is in [smartshopper-mobile](https://github.com/malsaaaa/smartshopper-mobile).
 
+**Live demo:** [smartshopper-demo.onrender.com](https://smartshopper-demo.onrender.com/). Log in as `student@test.com` / `password`. It runs on Render's free plan, so the first visit after a quiet period can take up to a minute, and data resets on every restart (see [Deploy a live demo on Render](#deploy-a-live-demo-on-render)).
+
 ## Screenshots
 
 ### For shoppers
