@@ -176,7 +176,8 @@ The repository includes a `Dockerfile` and a `render.yaml` blueprint for a free 
 
 What to expect from a demo deployment:
 - The free plan **sleeps after about 15 minutes without traffic**, and the first visit afterwards takes up to a minute to wake it.
-- **Data resets on every restart.** Accounts that visitors register disappear. The shopper demo account (`student@test.com` / `password`) is recreated each time. No admin account exists on the demo.
+- **Data resets on every restart.** Accounts that visitors register disappear. The shopper demo account (`student@test.com` / `password`) is recreated each time. No admin account exists on the demo unless you set the two variables above.
+- To get an admin on the demo, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (at least 8 characters) in the service's environment. The admin is created at each start, so you can log in with the **Admin** option on the login page. Pick your own password and keep it out of the repository.
 - The scraper, the Telegram bot, price-alert delivery and the Gemini chat are not set up. Add the keys and a real database if you want them.
 
 For a production site, use a managed MySQL database, remove `DEMO_MODE`, and run the scheduler.

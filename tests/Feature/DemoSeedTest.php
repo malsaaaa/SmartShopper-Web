@@ -11,22 +11,28 @@ class DemoSeedTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function seedAs(string $environment, ?string $demoMode): void
+    private function seedAs(string $environment, ?string $demoMode, array $extra = []): void
     {
         $this->app['env'] = $environment;
-        if ($demoMode === null) {
-            putenv('DEMO_MODE');
-            unset($_ENV['DEMO_MODE'], $_SERVER['DEMO_MODE']);
-        } else {
-            putenv("DEMO_MODE={$demoMode}");
-            $_ENV['DEMO_MODE'] = $_SERVER['DEMO_MODE'] = $demoMode;
+        $vars = ['DEMO_MODE' => $demoMode] + $extra;
+
+        foreach ($vars as $key => $value) {
+            if ($value === null) {
+                putenv($key);
+                unset($_ENV[$key], $_SERVER[$key]);
+            } else {
+                putenv("{$key}={$value}");
+                $_ENV[$key] = $_SERVER[$key] = $value;
+            }
         }
 
         try {
             (new UserSeeder())->run();
         } finally {
-            putenv('DEMO_MODE');
-            unset($_ENV['DEMO_MODE'], $_SERVER['DEMO_MODE']);
+            foreach (array_keys($vars) as $key) {
+                putenv($key);
+                unset($_ENV[$key], $_SERVER[$key]);
+            }
         }
     }
 
@@ -51,5 +57,34 @@ class DemoSeedTest extends TestCase
 
         $this->assertDatabaseHas('users', ['email' => 'student@test.com']);
         $this->assertSame(0, User::where('is_admin', true)->count());
+    }
+
+    public function test_demo_site_gets_an_admin_only_when_credentials_are_in_the_environment(): void
+    {
+        $this->seedAs('production', 'true', ['ADMIN_EMAIL' => 'owner@example.com', 'ADMIN_PASSWORD' => 'a-long-password']);
+
+        $admin = User::where('email', 'owner@example.com')->first();
+        $this->assertNotNull($admin);
+        $this->assertTrue((bool) $admin->is_admin);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('a-long-password', $admin->password));
+        $this->assertDatabaseMissing('users', ['email' => 'admin@smartshopper.com']);
+        $this->assertDatabaseHas('users', ['email' => 'student@test.com']);
+    }
+
+    public function test_weak_or_invalid_admin_credentials_are_ignored(): void
+    {
+        $this->seedAs('production', 'true', ['ADMIN_EMAIL' => 'owner@example.com', 'ADMIN_PASSWORD' => 'short']);
+        $this->assertSame(0, User::where('is_admin', true)->count());
+
+        $this->seedAs('production', null, ['ADMIN_EMAIL' => 'not-an-email', 'ADMIN_PASSWORD' => 'a-long-password']);
+        $this->assertSame(0, User::where('is_admin', true)->count());
+    }
+
+    public function test_production_without_demo_mode_creates_only_the_configured_admin(): void
+    {
+        $this->seedAs('production', null, ['ADMIN_EMAIL' => 'owner@example.com', 'ADMIN_PASSWORD' => 'a-long-password']);
+
+        $this->assertSame(1, User::count());
+        $this->assertSame(1, User::where('is_admin', true)->count());
     }
 }
